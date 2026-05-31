@@ -22,10 +22,16 @@ class DataAssociation:
         
         rx, ry, rtheta = ekf.mu[0], ekf.mu[1], ekf.mu[2]
         
+        # Optimization: only check landmarks within a reasonable range
         for landmark_id, idx in ekf.landmark_map.items():
             mx, my = ekf.mu[idx], ekf.mu[idx+1]
             dx, dy = mx - rx, my - ry
             q = dx**2 + dy**2
+            
+            # Simple distance-based gating before expensive Mahalanobis
+            if q > 400.0: # 20m range heuristic
+                continue
+                
             sqrt_q = np.sqrt(q)
             
             z_hat = np.array([sqrt_q, normalize_angle(np.arctan2(dy, dx) - rtheta)])
