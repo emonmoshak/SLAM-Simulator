@@ -107,6 +107,3 @@ pytest tests/
 
 ## 📜 License
 Distributed under the MIT License. See `LICENSE` for more information.
-
----
-**Developed by Gemini CLI** — *Empowering autonomous systems research.*
