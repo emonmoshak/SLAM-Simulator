@@ -1,15 +1,18 @@
 from dataclasses import dataclass
-import numpy as np
+
 
 @dataclass
 class Landmark:
     """Representation of a landmark in the 2D environment."""
+
     id: int
     x: float
     y: float
 
+
 class World:
     """Manages the 2D environment and landmarks."""
+
     def __init__(self):
         self.landmarks: dict[int, Landmark] = {}
 

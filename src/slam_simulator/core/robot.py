@@ -1,12 +1,14 @@
 import numpy as np
 from ..utils.math import normalize_angle
 
+
 class Robot:
     """Differential drive robot kinematics and state."""
+
     def __init__(self, x: float = 0.0, y: float = 0.0, theta: float = 0.0):
         # State: [x, y, theta]
         self.state = np.array([x, y, theta], dtype=float)
-        
+
     def step(self, v: float, w: float, dt: float):
         """Update robot state based on linear and angular velocity."""
         # Simple differential drive kinematics (unicycle model approximation)

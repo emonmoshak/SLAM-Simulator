@@ -2,8 +2,10 @@ import json
 import csv
 import numpy as np
 
+
 def export_to_json(file_path: str, data: dict):
     """Export data to a JSON file."""
+
     # Convert numpy arrays to lists for JSON serialization
     def convert(obj):
         if isinstance(obj, np.ndarray):
@@ -16,17 +18,22 @@ def export_to_json(file_path: str, data: dict):
             return [convert(i) for i in obj]
         return obj
 
-    with open(file_path, 'w') as f:
+    with open(file_path, "w") as f:
         json.dump(convert(data), f, indent=4)
+
 
 def export_trajectory_csv(file_path: str, time_steps, gt_path, est_path):
     """Export ground truth and estimated trajectories to CSV."""
-    with open(file_path, 'w', newline='') as f:
+    with open(file_path, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["time", "gt_x", "gt_y", "est_x", "est_y"])
         for i in range(len(time_steps)):
-            writer.writerow([
-                time_steps[i], 
-                gt_path[i][0], gt_path[i][1],
-                est_path[i][0], est_path[i][1]
-            ])
+            writer.writerow(
+                [
+                    time_steps[i],
+                    gt_path[i][0],
+                    gt_path[i][1],
+                    est_path[i][0],
+                    est_path[i][1],
+                ]
+            )
